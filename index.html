@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Declaração Romântica — Slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#ff4d79;
+  --text:#ffffff;
+  --muted:rgba(255,255,255,0.9);
+  --slide-duration:900ms;
+  --font-title:'Playfair Display', serif;
+  --font-body:'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:#000;
+  color:var(--text);
+  font-family:var(--font-body);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+#presentation{
+  width:100%;
+  max-width:1000px;
+  height:calc(100vh - 40px);
+  background:#000;
+  border-radius:12px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+  overflow:hidden;
+  position:relative;
+}
+
+/* 🌸 EFEITO DE TRANSIÇÃO (zoom + fade romântico) */
+.slide{
+  position:absolute;
+  inset:0;
+  padding:80px 60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  flex-direction:column;
+  opacity:0;
+  transform: scale(1.15);
+  transition: opacity 1.6s ease, transform 2s ease;
+  background-size:cover;
+  background-position:center;
+}
+.slide.active{
+  opacity:1;
+  transform: scale(1);
+  z-index:2;
+}
+
+/* 💖 BRILHO E APARIÇÃO SUAVE DO TEXTO */
+.slide .title{
+  font-family:var(--font-title);
+  font-size:clamp(28px, 5vw, 56px);
+  line-height:1.05;
+  margin:0 0 18px;
+  opacity:0;
+  transform:translateY(20px);
+  animation: fadeInUp 2s ease forwards;
+  animation-delay:0.6s;
+  text-shadow:0 0 12px rgba(255,255,255,0.25);
+}
+.slide .subtitle{
+  font-size:clamp(16px, 2.2vw, 22px);
+  color:var(--muted);
+  margin:0;
+  opacity:0;
+  transform:translateY(15px);
+  animation: fadeInUp 2.4s ease forwards;
+  animation-delay:1.2s;
+}
+
+/* ✨ ANIMAÇÃO FADE IN COM BRILHO */
+@keyframes fadeInUp {
+  0% { opacity:0; transform:translateY(25px); filter:blur(4px); }
+  60% { opacity:1; transform:translateY(0); filter:blur(0); text-shadow:0 0 16px rgba(255,255,255,0.35); }
+  100% { opacity:1; transform:translateY(0); text-shadow:0 0 8px rgba(255,255,255,0.18); }
+}
+
+/* Fundo escurecido */
+.slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+}
+.slide > *{position:relative;z-index:1}
+
+/* Controles e layout */
+.controls{
+  position:absolute;
+  left:20px;
+  bottom:20px;
+  display:flex;
+  gap:8px;
+  z-index:6;
+}
+button.control{
+  background:rgba(0,0,0,0.35);
+  border:1px solid rgba(255,255,255,0.06);
+  color:var(--text);
+  backdrop-filter:blur(6px);
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:14px;
+}
+.controls-right{
+  position:absolute;
+  right:20px;
+  bottom:20px;
+  display:flex;
+  gap:8px;
+  z-index:6;
+}
+.nav-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:linear-gradient(180deg, rgba(0,0,0,0.28), rgba(0,0,0,0.05));
+  border-radius:999px;
+  width:56px;height:56px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,0.06);
+}
+.nav-arrow.left{left:18px}
+.nav-arrow.right{right:18px}
+.progress{
+  position:absolute;
+  left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,0.06);
+}
+.progress > i{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,var(--accent),#ffa3c2);
+  transition:width 500ms linear;
+}
+.footer{
+  position:absolute;left:24px;top:18px;color:var(--muted);font-size:14px;
+}
+.dots{
+  position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:6;
+}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);cursor:pointer}
+.dot.active{box-shadow:0 0 0 4px rgba(255,255,255,0.03); background:var(--accent)}
+@media (max-width:600px){
+  .slide{padding:40px 20px}
+  .controls, .controls-right{display:none}
+  .nav-arrow{width:44px;height:44px}
+  .footer{left:12px;top:12px}
+}
+</style>
+</head>
+<body>
+<div id="presentation" aria-live="polite">
+  <div class="footer">26/10/2025 • 13 anos juntos</div>
+  <div class="nav-arrow left" id="prev" aria-label="Anterior" role="button">◀</div>
+  <div class="nav-arrow right" id="next" aria-label="Próximo" role="button">▶</div>
+
+  <div class="controls" id="controls-left">
+    <button class="control" id="fsBtn" title="Tela cheia (F)">⤢</button>
+    <button class="control" id="startBtn" title="Apresentar / Pausar (Space)">▶</button>
+    <button class="control" id="musicBtn" title="Música">🎵</button>
+  </div>
+
+  <div class="controls-right" id="controls-right">
+    <button class="control" id="prevBtn" title="Anterior (←)">⟸</button>
+    <button class="control" id="nextBtn" title="Próximo (→)">⟹</button>
+  </div>
+
+  <div class="dots" id="dots"></div>
+  <div class="progress"><i id="progressBar"></i></div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="./src/audio/minha-musica.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ---------- CONFIGURÁVEL ----------
+const slides = [
+  {title: "🌹 Hoje é um dia especial...", bg:"foto.13.jpg"},
+  {title: "O dia em que celebramos a vida da mulher mais incrível que eu já conheci.", bg:"foto.2.jpg"},
+  {title: "Minha esposa, meu amor, minha melhor amiga. 💕", bg:"foto.21.jpg"},
+  {title: "São 35 anos da sua história...\nE 13 anos da nossa história juntos.", bg:"foto.26.jpg"},
+  {title: "Treze anos de risos, abraços, desafios superados e sonhos realizados.", bg:"foto.19.jpg"},
+  {title: "Com você, aprendi que o amor verdadeiro não tem limites.", bg:"foto.4.jpg"},
+  {title: "Você é muito especial para mim, meu porto seguro, minha felicidade.", bg:"foto.15.jpg"},
+  {title: "Hoje, quero te agradecer...\nPor cada gesto, cada cuidado, cada momento ao meu lado.", bg:"foto.10.jpg"},
+  {title: "E dizer que ainda tenho muitos anos para viver com você.", bg:"foto.8.jpg"},
+  {title: "Feliz aniversário, meu amor! 🎂💖", bg:"foto.22.jpg"},
+  {title: "Te amo ontem, te amo hoje, te amo para sempre. 💍✨", bg:"img11.jpg"}
+];
+const AUTO_INTERVAL = 9000;
+// ----------------------------------
+
+const presentation = document.getElementById('presentation');
+let current = 0;
+let playing = false;
+let timer = null;
+const progressBar = document.getElementById('progressBar');
+
+// Função que destaca palavras românticas com brilho 💖
+function highlightLove(text){
+  const palavrasChave = /(amor|amo|💖|❤️|Te amo|Feliz aniversário)/gi;
+  return text.replace(palavrasChave, match => `<span class="pulse">${match}</span>`);
+}
+
+// Renderiza slides
+function renderSlides(){
+  slides.forEach((s,i)=>{
+    const el = document.createElement('section');
+    el.className = 'slide';
+    el.setAttribute('data-index', i);
+    if(s.bg) el.style.backgroundImage = `url(${s.bg})`;
+    el.innerHTML = `<h2 class="title">${highlightLove(s.title).replace(/\n/g,'<br>')}</h2>`;
+    presentation.appendChild(el);
+  });
+  update();
+  createDots();
+}
+
+function update(){
+  const nodes = presentation.querySelectorAll('.slide');
+  nodes.forEach(n => n.classList.remove('active'));
+  const active = presentation.querySelector('.slide[data-index="'+current+'"]');
+  if(active) active.classList.add('active');
+  updateDots();
+  updateProgress();
+}
+function next(){ current = (current + 1) % slides.length; update(); }
+function prev(){ current = (current - 1 + slides.length) % slides.length; update(); }
+
+function play(){
+  if(playing) return;
+  playing = true;
+  document.getElementById('startBtn').textContent = '⏸';
+  timer = setInterval(()=>{ next(); }, AUTO_INTERVAL);
+  startProgress();
+
+  if (!musicPlaying) {
+    music.play();
+    musicPlaying = true;
+    musicBtn.textContent = '🎵';
+  }
+}
+function pause(){
+  playing = false;
+  document.getElementById('startBtn').textContent = '▶';
+  clearInterval(timer);
+  stopProgress();
+}
+function togglePlay(){ playing ? pause() : play(); }
+
+function createDots(){
+  const dots = document.getElementById('dots');
+  slides.forEach((_,i)=>{
+    const d = document.createElement('div');
+    d.className = 'dot';
+    d.addEventListener('click', ()=>{ current = i; update(); });
+    dots.appendChild(d);
+  });
+  updateDots();
+}
+function updateDots(){
+  const all = document.querySelectorAll('.dot');
+  all.forEach((d,idx)=> d.classList.toggle('active', idx===current));
+}
+function updateProgress(){
+  const pct = ((current+1)/slides.length) * 100;
+  progressBar.style.width = pct + '%';
+}
+function startProgress(){
+  progressBar.style.transition = `width ${AUTO_INTERVAL}ms linear`;
+  progressBar.style.width = '100%';
+}
+function stopProgress(){
+  progressBar.style.transition = 'none';
+  progressBar.style.width = ((current+1)/slides.length)*100 + '%';
+}
+
+// Controles
+document.getElementById('next').addEventListener('click', ()=>{ next(); if(playing){ pause(); }});
+document.getElementById('prev').addEventListener('click', ()=>{ prev(); if(playing){ pause(); }});
+document.getElementById('nextBtn').addEventListener('click', ()=>{ next(); });
+document.getElementById('prevBtn').addEventListener('click', ()=>{ prev(); });
+document.getElementById('startBtn').addEventListener('click', togglePlay);
+
+// Música
+const music = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+let musicPlaying = false;
+musicBtn.addEventListener('click', ()=>{
+  if(musicPlaying){ music.pause(); musicPlaying=false; musicBtn.textContent='🔇'; }
+  else { music.play(); musicPlaying=true; musicBtn.textContent='🎵'; }
+});
+
+// Teclado
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='ArrowRight') { next(); pause(); }
+  if(e.key==='ArrowLeft') { prev(); pause(); }
+  if(e.code==='Space') { e.preventDefault(); togglePlay(); }
+  if(e.key==='f' || e.key==='F'){ toggleFullScreen(); }
+  if(e.key==='m' || e.key==='M'){ musicBtn.click(); }
+});
+
+function toggleFullScreen(){
+  if(!document.fullscreenElement){ presentation.requestFullscreen?.(); }
+  else { document.exitFullscreen?.(); }
+}
+document.getElementById('fsBtn').addEventListener('click', toggleFullScreen);
+
+// Toque (mobile)
+let touchStartX = 0;
+presentation.addEventListener('touchstart', (e)=>{ touchStartX = e.changedTouches[0].clientX; });
+presentation.addEventListener('touchend', (e)=>{
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if(Math.abs(dx) > 40){ if(dx < 0) next(); else prev(); pause(); }
+});
+
+renderSlides();
+pause();
+</script>
+</body>
+</html>
+
+ 
